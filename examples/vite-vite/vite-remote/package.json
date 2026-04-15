@@ -19,6 +19,8 @@
     "ag-grid-react": "34.1.2",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-router": "7.14.1",
+    "react-router-dom": "7.14.1",
     "sass-embedded": "^1.77.8",
     "styled-components": "6.1.19",
     "vue": "^3.4.37",

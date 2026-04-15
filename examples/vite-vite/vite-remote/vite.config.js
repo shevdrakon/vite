@@ -13,8 +13,8 @@ export default defineConfig({
     origin: 'http://localhost:5176',
     watch: isMixed2
       ? {
-          ignored: ['**/.__mf__temp/**'],
-        }
+        ignored: ['**/.__mf__temp/**'],
+      }
       : undefined,
   },
   preview: {
@@ -23,10 +23,10 @@ export default defineConfig({
   base: 'http://localhost:5176/testbase',
   esbuild: isMixed2
     ? {
-        jsx: 'automatic',
-        jsxDev: false,
-        jsxImportSource: '@emotion/react',
-      }
+      jsx: 'automatic',
+      jsxDev: false,
+      jsxImportSource: '@emotion/react',
+    }
     : undefined,
   plugins: [
     !isMixed2 && react({ jsxImportSource: '@emotion/react' }),
@@ -34,17 +34,17 @@ export default defineConfig({
       name: '@namespace/viteViteRemote',
       hostInitInjectLocation: 'entry',
       exposes: {
-        './App1': './src/App1',
-        './App2': './src/App2.jsx',
-        './AgGridDemo': './src/AgGridDemo.jsx',
-        './MuiDemo': './src/MuiDemo.jsx',
-        './StyledDemo': './src/StyledDemo.jsx',
-        './EmotionDemo': './src/EmotionDemo.jsx',
+        //   './App1': './src/App1',
+        //   './App2': './src/App2.jsx',
+        //   './AgGridDemo': './src/AgGridDemo.jsx',
+        //   './MuiDemo': './src/MuiDemo.jsx',
+        //   './StyledDemo': './src/StyledDemo.jsx',
+        //   './EmotionDemo': './src/EmotionDemo.jsx',
         '.': './src/App.jsx',
       },
       dts: false,
       filename: 'remoteEntry-[hash].js',
-      varFilename: 'varRemoteEntry.js', // in cases when host's config requires remote's "type": "var"
+      // varFilename: 'varRemoteEntry.js', // in cases when host's config requires remote's "type": "var"
       manifest: true,
       shared: {
         vue: {},
@@ -74,11 +74,25 @@ export default defineConfig({
   ].filter(Boolean),
   build: {
     target: 'chrome89',
-    rollupOptions: {
+    minify: false,
+    // runtimeChunk: 'single',
+    // rollupOptions: {
+    //   output: {
+    //     chunkFileNames: 'static/js/[name]-[hash].js',
+    //     entryFileNames: 'static/js/[name]-[hash].js',
+    //     assetFileNames: 'static/[ext]/[name]-[hash].[ext]',
+    //   },
+    // },
+    rolldownOptions: {
       output: {
-        chunkFileNames: 'static/js/[name]-[hash].js',
-        entryFileNames: 'static/js/[name]-[hash].js',
-        assetFileNames: 'static/[ext]/[name]-[hash].[ext]',
+        codeSplitting: {
+          groups: [
+            {
+              test: /node_modules\/(react|react-dom|react-router)(\/|$)/,
+              name: 'react',
+            },
+          ],
+        },
       },
     },
   },
